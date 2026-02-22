@@ -1,0 +1,388 @@
+{
+  "info": {
+    "name": "Streaming Platform API",
+    "description": "Backend API for streaming platform (Disney+ Hotstar style)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"phone\": \"+919876543210\",\n  \"country\": \"IN\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": "if (pm.response.code === 200) {\n  var j = pm.response.json();\n  if (j.token) pm.collectionVariables.set('token', j.token);\n}"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+919876543210\",\n  \"otp\": \"123456\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/verify-otp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profiles",
+      "item": [
+        {
+          "name": "Create Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kids\",\n  \"avatar\": \"avatar_5\",\n  \"isKids\": true,\n  \"ageGroup\": \"7-12\",\n  \"contentLanguages\": [\"English\", \"Hindi\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Get Profiles",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "Select Profile",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/profiles/1/select"
+          }
+        },
+        {
+          "name": "Update Profile Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John\",\n  \"avatar\": \"avatar_2\"\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/1/settings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "item": [
+        {
+          "name": "Home",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/content/home"
+          }
+        },
+        {
+          "name": "Movies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/content/movies?sort=imdb_rating"
+          }
+        },
+        {
+          "name": "Shows",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/content/shows"
+          }
+        },
+        {
+          "name": "Sports",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/content/sports?live=true"
+          }
+        },
+        {
+          "name": "Content Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/content/1"
+          }
+        },
+        {
+          "name": "Seasons",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/content/4/seasons"
+          }
+        },
+        {
+          "name": "Episodes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/content/season/1/episodes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stream",
+      "item": [
+        {
+          "name": "Get Stream",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "X-Device-Id", "value": "web-device-1" }
+            ],
+            "url": "{{baseUrl}}/api/stream/1?quality=high&language=English"
+          }
+        },
+        {
+          "name": "Heartbeat",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "X-Profile-Id", "value": "1" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contentId\": 1001,\n  \"episodeId\": null,\n  \"currentTime\": 4560,\n  \"duration\": 9120,\n  \"quality\": \"1080p\",\n  \"device\": { \"type\": \"web\", \"id\": \"device_id\" }\n}"
+            },
+            "url": "{{baseUrl}}/api/stream/heartbeat"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sports",
+      "item": [
+        {
+          "name": "Live Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sports/live"
+          }
+        },
+        {
+          "name": "Scorecard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/sports/2/scorecard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Watchlist",
+      "item": [
+        {
+          "name": "Add to Watchlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "X-Profile-Id", "value": "1" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contentId\": 1001,\n  \"contentType\": \"movie\"\n}"
+            },
+            "url": "{{baseUrl}}/api/watchlist/add"
+          }
+        },
+        {
+          "name": "Get Watchlist",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "X-Profile-Id", "value": "1" }
+            ],
+            "url": "{{baseUrl}}/api/watchlist"
+          }
+        },
+        {
+          "name": "Remove from Watchlist",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/watchlist/1001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Search",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/search?q=avengers&type=all"
+          }
+        },
+        {
+          "name": "Trending",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/search/trending"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Channels",
+      "item": [
+        {
+          "name": "List Channels",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/channels"
+          }
+        },
+        {
+          "name": "Channel EPG",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/channels/1/epg?date=2024-03-22"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscription",
+      "item": [
+        {
+          "name": "Get Plans",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/subscription/plans"
+          }
+        },
+        {
+          "name": "Upgrade",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"planId\": 4\n}"
+            },
+            "url": "{{baseUrl}}/api/subscription/upgrade"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Devices",
+      "item": [
+        {
+          "name": "List Devices",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/devices"
+          }
+        },
+        {
+          "name": "Device Limit",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/devices/limit"
+          }
+        },
+        {
+          "name": "Remove Device",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/devices/device_id_here"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Download",
+      "item": [
+        {
+          "name": "Request Download",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contentId\": 1001,\n  \"quality\": \"medium\",\n  \"language\": \"Hindi\"\n}"
+            },
+            "url": "{{baseUrl}}/api/download/request"
+          }
+        },
+        {
+          "name": "Get Downloads",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/download"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    }
+  ]
+}

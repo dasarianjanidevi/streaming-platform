@@ -1,0 +1,2 @@
+-- Seed data reference (actual seeding with hashed passwords is in seed.js)
+-- Languages, Genres, Plans, Content, Sports, Channels are inserted via seed.js

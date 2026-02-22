@@ -1,0 +1,37 @@
+.page {
+  padding: 2rem 0 4rem;
+}
+
+.page h1 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem;
+  color: var(--text-muted);
+}
+
+.error {
+  color: #e63946;
+}
+
+.empty {
+  padding: 2rem 0;
+  color: var(--text-muted);
+}
+
+.empty p:first-child {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}

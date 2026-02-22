@@ -1,0 +1,57 @@
+.page {
+  padding: 2rem 0 4rem;
+}
+
+.page h1 {
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 1.5rem;
+}
+
+.cardWrap {
+  position: relative;
+}
+
+.removeBtn {
+  position: absolute;
+  bottom: 3.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  background: rgba(230, 57, 70, 0.95);
+  color: white;
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.cardWrap:hover .removeBtn {
+  opacity: 1;
+}
+
+.removeBtn:hover {
+  background: #e63946;
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.empty p:first-child {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.hint {
+  font-size: 0.95rem;
+}

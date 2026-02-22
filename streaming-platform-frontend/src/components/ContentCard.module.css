@@ -1,0 +1,114 @@
+.card {
+  flex: 0 0 180px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: scale(1.03) translateY(-4px);
+  z-index: 1;
+}
+
+.card:hover .poster {
+  box-shadow: var(--shadow);
+}
+
+.poster {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-card);
+  transition: box-shadow var(--transition);
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.status {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--border-light);
+  color: var(--text-primary);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.status.live {
+  background: var(--live-badge);
+  color: white;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--premium);
+  color: var(--bg-primary);
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  transition: width var(--transition);
+}
+
+.info {
+  padding: 0.6rem 0 0;
+}
+
+.title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.rating {
+  color: var(--premium);
+}
+
+.sport {
+  color: var(--accent);
+}
+
+.tournament {
+  color: var(--text-secondary);
+}
+
+.score {
+  color: var(--accent);
+  font-weight: 600;
+}
